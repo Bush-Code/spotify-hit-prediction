@@ -1,0 +1,28 @@
+# Machine-local environments, caches and editor files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.DS_Store
+.vscode/
+.cursor/
+.idea/
+
+# Kaggle input, intermediate data and credentials
+/data/
+kaggle.json
+.env
+.env.*
+*.pem
+*.key
+
+# Only the generated data profile belongs in the submission
+*.html
+!/reports/raw_profile.html
+Study-Guide/
+ELI5.md
+*-Preview.png
+*.zip
+ML Project Structure.docx.pdf
