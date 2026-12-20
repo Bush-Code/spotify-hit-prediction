@@ -1,0 +1,86 @@
+{
+  "audio tests": {
+    "danceability": {
+      "probability": 0.528742355060673,
+      "adjusted p": 7.53407878590848e-08
+    },
+    "energy": {
+      "probability": 0.44804802104778957,
+      "adjusted p": 1.5481195930167984e-24
+    },
+    "loudness": {
+      "probability": 0.5424538955222379,
+      "adjusted p": 1.3990272382662967e-16
+    },
+    "valence": {
+      "probability": 0.5314100237190218,
+      "adjusted p": 2.7036955895992116e-09
+    },
+    "tempo": {
+      "probability": 0.5077498017823374,
+      "adjusted p": 1.0
+    },
+    "speechiness": {
+      "probability": 0.494104978758,
+      "adjusted p": 1.0
+    },
+    "acousticness": {
+      "probability": 0.5559242199058619,
+      "adjusted p": 2.4965288263890442e-28
+    },
+    "instrumentalness": {
+      "probability": 0.386613152557334,
+      "adjusted p": 1.62380451066119e-119
+    },
+    "liveness": {
+      "probability": 0.4834308075911307,
+      "adjusted p": 0.008647188191600041
+    },
+    "minutes": {
+      "probability": 0.47590018403396334,
+      "adjusted p": 1.264944855209825e-05
+    }
+  },
+  "genre V": 0.13471524097461104,
+  "imbalance": {
+    "Original": {
+      "AP": 0.5056719630187537,
+      "precision": 0.6475047378395452,
+      "recall": 0.23864959254947612,
+      "F1": 0.34875808097992517
+    },
+    "Lower cutoff": {
+      "AP": 0.5056719630187537,
+      "precision": 0.42421469960353764,
+      "recall": 0.6477299185098953,
+      "F1": 0.5126693080254308
+    },
+    "Class weights": {
+      "AP": 0.5043537750645678,
+      "precision": 0.39371391917896087,
+      "recall": 0.7145518044237485,
+      "F1": 0.5076923076923077
+    },
+    "SMOTE": {
+      "AP": 0.50329316983543,
+      "precision": 0.39238070805541303,
+      "recall": 0.7122235157159488,
+      "F1": 0.5059961955173269
+    }
+  },
+  "titles": {
+    "Words alone": 0.2860085996448832,
+    "Catalogue with flags": 0.5063629650915991,
+    "Catalogue plus words": 0.5011790941026232
+  },
+  "PCA": {
+    "Ten measures": 0.3140000094365411,
+    "2 components": 0.24737593304378208,
+    "5 components": 0.27381827161300476
+  },
+  "other classifiers": {
+    "Gaussian NB": 0.42966371078279036,
+    "KNN": 0.42764243279971864,
+    "SVM": 0.5118261281490195
+  }
+}

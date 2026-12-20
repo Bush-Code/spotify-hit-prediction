@@ -1,0 +1,380 @@
+{
+  "groups": {
+    "Constant": 0.2157207433450527,
+    "Sound": 0.3375618853773077,
+    "Add genre": 0.40856014338973523,
+    "Add release date": 0.46259163748710075,
+    "Add artist": 0.554980524007268,
+    "Add title flags": 0.5654011126275533
+  },
+  "comparison": {
+    "Constant": {
+      "AP": 0.2157207433450527,
+      "fold SD": 3.1031676915590914e-17,
+      "ROC AUC": 0.5,
+      "fit seconds": 0.0007175922393798829,
+      "train AP": 0.2157207433450527,
+      "gap": 0.0
+    },
+    "Logistic": {
+      "AP": 0.5063629650915991,
+      "fold SD": 0.02157394061248208,
+      "ROC AUC": 0.7772462897791257,
+      "fit seconds": 0.031176233291625978,
+      "train AP": 0.5852719494568165,
+      "gap": 0.07890898436521734
+    },
+    "Decision tree": {
+      "AP": 0.4368891818030969,
+      "fold SD": 0.044935349646093026,
+      "ROC AUC": 0.7107746163598252,
+      "fit seconds": 0.0835221290588379,
+      "train AP": 0.5491573455849277,
+      "gap": 0.11226816378183076
+    },
+    "Random forest": {
+      "AP": 0.5548995651760854,
+      "fold SD": 0.02188418372283238,
+      "ROC AUC": 0.8063953013747192,
+      "fit seconds": 0.9789618968963623,
+      "train AP": 0.9190788830533814,
+      "gap": 0.3641793178772959
+    },
+    "XGBoost": {
+      "AP": 0.5654011126275533,
+      "fold SD": 0.019467975354530844,
+      "ROC AUC": 0.8135681154914698,
+      "fit seconds": 0.2559369564056396,
+      "train AP": 0.7759817468160504,
+      "gap": 0.21058063418849712
+    }
+  },
+  "selection": {
+    "Logistic": {
+      "all": 0.5063629650915991,
+      "L1": 0.5063672484769526,
+      "mean kept": 54.6,
+      "encoded": 73
+    },
+    "XGBoost": {
+      "all": 0.5654011126275533,
+      "L1": 0.56079174579453,
+      "mean kept": 54.6,
+      "encoded": 73
+    }
+  },
+  "tuned": {
+    "Logistic": 0.5064153590513223,
+    "Random forest": 0.5558387565329016,
+    "XGBoost": 0.5654011126275533
+  },
+  "settings": {
+    "Logistic": {
+      "clf__C": 0.1
+    },
+    "Random forest": {
+      "clf__min_samples_leaf": 3,
+      "clf__max_features": "sqrt"
+    },
+    "XGBoost": {}
+  },
+  "model": "XGBoost",
+  "selected": false,
+  "cutoff": 0.23369468748569489,
+  "thresholds": {
+    "0.2": {
+      "Precision": 0.4343167269691066,
+      "Recall": 0.7266589057043074,
+      "F1": 0.5436808640362337,
+      "Accuracy": 0.7368658965344048
+    },
+    "0.3": {
+      "Precision": 0.5221080839660562,
+      "Recall": 0.5443538998835855,
+      "F1": 0.5329989741251567,
+      "Accuracy": 0.7942240080361628
+    },
+    "0.4": {
+      "Precision": 0.60224482637671,
+      "Recall": 0.39976717112922,
+      "F1": 0.48054855863420093,
+      "Accuracy": 0.8135610246107484
+    },
+    "0.5": {
+      "Precision": 0.6686295503211992,
+      "Recall": 0.2908032596041909,
+      "F1": 0.4053220834009411,
+      "Accuracy": 0.8159216474133602
+    },
+    "0.23369468748569489": {
+      "Precision": 0.46733585650814546,
+      "Recall": 0.6612339930151339,
+      "F1": 0.547628229849595,
+      "Accuracy": 0.7643395278754395
+    }
+  },
+  "standard": 0.5654011126275533,
+  "grouped": 0.4187594768935833,
+  "permutation": {
+    "artist": 0.19877606965223696,
+    "age": 0.0805449691014943,
+    "subgenre": 0.07419130425505227,
+    "instrumentalness": 0.019511302726761236,
+    "loudness": 0.015910787708531243,
+    "genre": 0.012860896158893067,
+    "energy": 0.012159579159465639,
+    "featuring": 0.010156415476358172,
+    "remix": 0.0098870740863487,
+    "danceability": 0.008428234877072397,
+    "valence": 0.0035035500361928263,
+    "speechiness": 0.0032810215178793534,
+    "minutes": 0.0030646375896967353,
+    "tempo": 0.0027162137972684664,
+    "acousticness": 0.002251684126440079,
+    "month": 0.0020207894891690835,
+    "mode": 0.0011231274497255363,
+    "liveness": 0.0008287747789714305,
+    "friday": 0.0007852785480082725,
+    "year_only": 0.0,
+    "key": -8.145604741161736e-05
+  },
+  "test": {
+    "AP": 0.558801253104194,
+    "ROC AUC": 0.8062866490018079,
+    "Precision": 0.441588785046729,
+    "Recall": 0.7065420560747664,
+    "F1": 0.5434938892882818,
+    "Accuracy": 0.7448774608276416
+  },
+  "pooled": {
+    "AP": 0.5644432697329762,
+    "ROC AUC": 0.81339636039941,
+    "Precision": 0.46733585650814546,
+    "Recall": 0.6612339930151339,
+    "F1": 0.547628229849595,
+    "Accuracy": 0.7643395278754395
+  },
+  "matrix": [
+    [
+      2952,
+      956
+    ],
+    [
+      314,
+      756
+    ]
+  ],
+  "test hit rate": 0.21494576134993973,
+  "test hits": 1070,
+  "lift": {
+    "5": {
+      "songs": 248,
+      "hits": 182,
+      "precision": 0.7338709677419355,
+      "recall": 0.17009345794392525,
+      "random expected": 53.30654881478505,
+      "lift": 3.41421465179379
+    },
+    "10": {
+      "songs": 497,
+      "hits": 331,
+      "precision": 0.6659959758551308,
+      "recall": 0.30934579439252335,
+      "random expected": 106.82804339092004,
+      "lift": 3.098437353090506
+    },
+    "20": {
+      "songs": 995,
+      "hits": 538,
+      "precision": 0.5407035175879397,
+      "recall": 0.502803738317757,
+      "random expected": 213.87103254319004,
+      "lift": 2.515534682759592
+    }
+  },
+  "genre results": [
+    {
+      "genre": "edm",
+      "songs": 921,
+      "hit share": 0.11726384364820847,
+      "Precision": 0.4460431654676259,
+      "Recall": 0.5740740740740741,
+      "F1": 0.5020242914979757,
+      "Accuracy": 0.8664495114006515
+    },
+    {
+      "genre": "latin",
+      "songs": 817,
+      "hit share": 0.26193390452876375,
+      "Precision": 0.4658753709198813,
+      "Recall": 0.7336448598130841,
+      "F1": 0.5698729582577132,
+      "Accuracy": 0.7099143206854345
+    },
+    {
+      "genre": "pop",
+      "songs": 797,
+      "hit share": 0.2672521957340025,
+      "Precision": 0.46458923512747874,
+      "Recall": 0.7699530516431925,
+      "F1": 0.5795053003533569,
+      "Accuracy": 0.7013801756587202
+    },
+    {
+      "genre": "r&b",
+      "songs": 805,
+      "hit share": 0.20869565217391303,
+      "Precision": 0.42592592592592593,
+      "Recall": 0.6845238095238095,
+      "F1": 0.5251141552511416,
+      "Accuracy": 0.7416149068322981
+    },
+    {
+      "genre": "rap",
+      "songs": 941,
+      "hit share": 0.19553666312433582,
+      "Precision": 0.41156462585034015,
+      "Recall": 0.657608695652174,
+      "F1": 0.5062761506276151,
+      "Accuracy": 0.7492029755579172
+    },
+    {
+      "genre": "rock",
+      "songs": 697,
+      "hit share": 0.26255380200860834,
+      "Precision": 0.42946708463949845,
+      "Recall": 0.7486338797814208,
+      "F1": 0.545816733067729,
+      "Accuracy": 0.672883787661406
+    }
+  ],
+  "examples": {
+    "Correct hit": {
+      "track_id": "4S4Mfvv03M1cHgIOJcbUCL",
+      "track_name": "In My Room",
+      "track_artist": "Frank Ocean",
+      "genre": "r&b",
+      "track_popularity": 79,
+      "hit": 1,
+      "score": 0.9682531356811523,
+      "prediction": 1,
+      "unseen": false,
+      "strongest up": "artist",
+      "strongest down": "instrumentalness"
+    },
+    "Missed hit": {
+      "track_id": "0F2BxpbxH8Yc3pLub48hrb",
+      "track_name": "Pjanoo - Radio Edit",
+      "track_artist": "Eric Prydz",
+      "genre": "edm",
+      "track_popularity": 65,
+      "hit": 1,
+      "score": 0.020222321152687073,
+      "prediction": 0,
+      "unseen": false,
+      "strongest up": "loudness",
+      "strongest down": "subgenre_progressive electro house"
+    },
+    "False alarm": {
+      "track_id": "7tbyiwnLhtKYXNMjCZ60BT",
+      "track_name": "Intro",
+      "track_artist": "Quality Control",
+      "genre": "rap",
+      "track_popularity": 59,
+      "hit": 0,
+      "score": 0.9132565855979919,
+      "prediction": 1,
+      "unseen": false,
+      "strongest up": "artist",
+      "strongest down": "genre_rap"
+    },
+    "Unseen artist": {
+      "track_id": "0qBug5X3DaJv2zgXtp55wn",
+      "track_name": "Home To You",
+      "track_artist": "Sigrid",
+      "genre": "pop",
+      "track_popularity": 58,
+      "hit": 0,
+      "score": 0.7227808833122253,
+      "prediction": 1,
+      "unseen": true,
+      "strongest up": "subgenre_post-teen pop",
+      "strongest down": "artist_count"
+    }
+  },
+  "shap": {
+    "artist": 0.15431950986385345,
+    "age": 0.09820662438869476,
+    "artist_count": 0.08981805294752121,
+    "instrumentalness": 0.0753461942076683,
+    "energy": 0.049000244587659836,
+    "loudness": 0.04569096118211746,
+    "danceability": 0.040564581751823425,
+    "genre_edm": 0.03370799869298935,
+    "featuring": 0.025213880464434624,
+    "subgenre_neo soul": 0.023808147758245468,
+    "tempo": 0.02373548410832882,
+    "minutes": 0.022193925455212593,
+    "remix": 0.020221594721078873,
+    "subgenre_southern hip hop": 0.019421322271227837,
+    "subgenre_new jack swing": 0.01889948733150959,
+    "acousticness": 0.017975153401494026,
+    "subgenre_progressive electro house": 0.017376430332660675,
+    "speechiness": 0.016237309202551842,
+    "subgenre_permanent wave": 0.016065744683146477,
+    "subgenre_gangster rap": 0.01426825299859047,
+    "friday": 0.013518288731575012,
+    "liveness": 0.012775608338415623,
+    "genre_rap": 0.012156253680586815,
+    "valence": 0.011982077732682228,
+    "subgenre_post-teen pop": 0.011217537336051464,
+    "subgenre_hip pop": 0.010921739973127842,
+    "mode": 0.010464965365827084,
+    "subgenre_pop edm": 0.009882173500955105,
+    "subgenre_hip hop": 0.009868104942142963,
+    "subgenre_dance pop": 0.0097300224006176,
+    "subgenre_classic rock": 0.008285143412649632,
+    "subgenre_tropical": 0.007371964398771524,
+    "genre_latin": 0.007251969538629055,
+    "genre_pop": 0.006537148728966713,
+    "subgenre_hard rock": 0.004469812847673893,
+    "month_0": 0.004067767411470413,
+    "key_7": 0.003913606517016888,
+    "genre_rock": 0.002203881274908781,
+    "subgenre_latin hip hop": 0.0019107104744762182,
+    "month_2": 0.0018230307614430785,
+    "subgenre_album rock": 0.0015816198429092765,
+    "key_5": 0.0011866611894220114,
+    "month_11": 0.0011196475243195891,
+    "key_10": 0.0010952426819130778,
+    "month_5": 0.0010540077928453684,
+    "month_9": 0.0010185495484620333,
+    "subgenre_reggaeton": 0.000994861009530723,
+    "subgenre_latin pop": 0.0009656930924393237,
+    "subgenre_trap": 0.0008446949650533497,
+    "month_7": 0.0008428237051703036,
+    "key_11": 0.0008416091441176832,
+    "month_10": 0.0008218818693421781,
+    "month_3": 0.000683697871863842,
+    "month_1": 0.0005681358161382377,
+    "key_0": 0.0005310928099788725,
+    "key_2": 0.000455972709460184,
+    "key_8": 0.00036519236164167523,
+    "month_8": 0.0003612596192397177,
+    "month_6": 0.0003477240097709,
+    "key_1": 0.00028772649238817394,
+    "genre_r&b": 0.0002555743558332324,
+    "subgenre_electropop": 0.0002544450690038502,
+    "key_9": 0.0002494369982741773,
+    "subgenre_indie poptimism": 0.0002409873704891652,
+    "key_6": 0.0001978810178115964,
+    "key_4": 0.00015833546058274806,
+    "subgenre_urban contemporary": 0.00010896478488575667,
+    "month_12": 8.728657849133015e-05,
+    "subgenre_electro house": 5.634209810523316e-05,
+    "month_4": 0.0,
+    "subgenre_big room": 0.0,
+    "year_only": 0.0,
+    "key_3": 0.0
+  }
+}
