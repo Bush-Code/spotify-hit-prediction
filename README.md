@@ -70,4 +70,4 @@ The ranking may help when scores are missing. If the scores are known, simply so
 
 Search the notebook comments for a slide number. For example, search for `Slide 2` in notebook 01 to see why Blame appears four times. Use `Slide 4` in notebook 02 for the artist and title features. Notebook 03 shows the two songs on `Slide 5`, the information experiment on `Slide 6`, the model comparison on `Slide 7`, the forest score for Purpose on `Slide 8` and the listening budget on `Slide 9`.
 
-In PowerPoint, start the slide show for slides 1–10. On slide 5, ask for a vote before revealing the answers. The three hidden slides cover encoding and importance, classification errors and the sound correlations.
+In PowerPoint, start the slide show for slides 1–11. On slide 5, ask for a vote before revealing the answers. Slide 11 closes the talk. The three hidden slides (12–14) cover encoding and importance, classification errors and the sound correlations.
