@@ -1,4 +1,4 @@
-"""Run after all four notebooks. Recompute the main results from the saved rows."""
+"""Run after all three notebooks. Recompute the main results from the saved rows."""
 import json
 from pathlib import Path
 import numpy as np
@@ -12,7 +12,7 @@ import spotify_utils as su
 def check() -> None:
     folder = su.ROOT / "reports"
     results = json.loads((folder / "results.json").read_text())
-    eda = json.loads((folder / "eda.json").read_text())
+    eda = results
     rows = pd.read_csv(folder / "test_predictions.csv", float_precision="round_trip")
     train, test = [pd.read_parquet(su.ROOT / f"data/processed/{part}.parquet") for part in ["train", "test"]]
     assert len(rows) == len(test) == eda["flow"]["Test"]
@@ -50,16 +50,21 @@ def check() -> None:
     features = pd.read_parquet(su.ROOT / "data/processed/features.parquet")
     pd.testing.assert_frame_equal(su.features(train), features, check_exact=True)
     assert not {"hit", "track_popularity", "track_id"}.intersection(features.columns)
-    pair = pd.read_csv(folder / "classroom_pair.csv").set_index("track_name")
+    pair = pd.DataFrame(results["pair"]).set_index("track_name")
     assert len(pair) == 2 and pair.track_id.isin(train.track_id).all()
     blame_id = pair.loc["Blame", "track_id"]
     assert raw.loc[raw.track_id == blame_id, "playlist_id"].nunique() == 4
     assert (train.track_id == blame_id).sum() == 1
     assert pair.loc["Blame", "sound"] < pair.loc["Satellite", "sound"]
     assert pair.loc["Blame", "plus artist"] > pair.loc["Satellite", "plus artist"]
-    print("Split, recording choices, decisions, test scores and shortlists match.")
+    assert pair.loc["Blame", "artist songs"] == 15
+    assert pair.loc["Blame", "artist hits"] == 11
+    assert pair.loc["Satellite", "artist songs"] == 12
+    assert pair.loc["Satellite", "artist hits"] == 0
+    assert len(features.columns) == 21
+    assert len(results["comparison"]) == 5 and len(results["tuned"]) == 2
+    print("Split, recording choices, decisions, test scores and shortlist match.")
 
 
 if __name__ == "__main__":
     check()
-

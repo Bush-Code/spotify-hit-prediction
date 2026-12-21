@@ -13,11 +13,9 @@ import requests
 
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.compose import ColumnTransformer
-from sklearn.preprocessing import (StandardScaler, TargetEncoder, OrdinalEncoder,
-                                   OneHotEncoder, FunctionTransformer)
-from sklearn.pipeline import Pipeline, make_pipeline
-from sklearn.feature_selection import SelectFromModel
-from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import (TargetEncoder, OrdinalEncoder,
+                                   OneHotEncoder)
+from sklearn.pipeline import make_pipeline
 from sklearn.model_selection import StratifiedKFold
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -41,7 +39,6 @@ def ensure_csv(path: Path) -> None:
         path.write_bytes(data)
     if sha256(path.read_bytes()).hexdigest() != CHECKSUM:
         raise ValueError("Unexpected CSV version. Use the original Spotify CSV as described in README.md.")
-
 
 
 def short_title(titles: pd.Series) -> pd.Series:
@@ -82,15 +79,12 @@ def eda_plot(gap: pd.Series, genre: pd.Series, rate: float) -> None:
     save(fig, "01_sound_genre")
 
 
-
 # The same feature definitions are used in all comparisons.
 AUDIO = SOUND + ["key", "mode"]
 STYLE = ["genre", "subgenre"]
 WHEN = ["age", "month", "friday", "year_only"]
-EXTRA = ["remix", "featuring", "live", "remaster", "words", "characters", "dance_energy", "valence_energy"]
 BASE = AUDIO + STYLE + WHEN + ["artist"]
-FULL = BASE + EXTRA
-SKEWED = ["speechiness", "liveness", "acousticness", "instrumentalness"]
+FULL = BASE + ["remix", "featuring"]
 FOLDS = StratifiedKFold(5, shuffle=True, random_state=42)
 
 
@@ -110,12 +104,6 @@ def features(df: pd.DataFrame) -> pd.DataFrame:
     title = df.track_name.str.lower()
     x["remix"] = title.str.contains(r"\b(?:remix|mix)\b").astype(int)
     x["featuring"] = title.str.contains(r"\b(?:feat|ft|featuring)\b|\(with ").astype(int)
-    x["live"] = title.str.contains(r"\blive\b").astype(int)
-    x["remaster"] = title.str.contains("remaster").astype(int)
-    x["words"] = title.str.split().str.len()
-    x["characters"] = title.str.len()
-    x["dance_energy"] = df.danceability * df.energy
-    x["valence_energy"] = df.valence * df.energy
     return x[FULL]
 
 
@@ -145,39 +133,21 @@ class CapTails(TransformerMixin, BaseEstimator):
         return np.array(self.low_.index)
 
 
-def preprocess(cols: list[str], treatment: str = "raw", target_style: bool = False) -> ColumnTransformer:
-    """Keep artist identity separate from its frequency and cross-fitted hit rate."""
-    onehot = [c for c in ["key", "genre", "month"] if c in cols]
-    if "subgenre" in cols and not target_style:
-        onehot.append("subgenre")
-    numeric = [c for c in cols if c not in onehot + ["artist", "subgenre"]]
-    steps = [("category", OneHotEncoder(handle_unknown="ignore", sparse_output=False), onehot)]
-    if treatment == "log":
-        skew = [c for c in numeric if c in SKEWED]
-        steps.append(("log", FunctionTransformer(np.log1p, feature_names_out="one-to-one"), skew))
-        numeric = [c for c in numeric if c not in skew]
-    steps.append(("numeric", CapTails() if treatment == "cap" else "passthrough", numeric))
-    if target_style and "subgenre" in cols:
-        steps.append(("style", TargetEncoder(target_type="binary", cv=FOLDS), ["subgenre"]))
+def preprocess(cols: list[str], cap: bool = False) -> ColumnTransformer:
+    """Learn categories, counts and artist hit rates inside each training fold."""
+    categories = [c for c in ["key", "genre", "month", "subgenre"] if c in cols]
+    numeric = [c for c in cols if c not in categories + ["artist"]]
+    steps = [
+        ("category", OneHotEncoder(handle_unknown="ignore", sparse_output=False), categories),
+        ("numeric", CapTails() if cap else "passthrough", numeric)
+    ]
     if "artist" in cols:
-        # Integer IDs only group rare levels. The model never sees an artist number.
+        # The temporary ID only groups rare names. The classifier sees a rate and a count.
         group = OrdinalEncoder(min_frequency=5, handle_unknown="use_encoded_value", unknown_value=-1)
         rate = TargetEncoder(target_type="binary", cv=FOLDS)
         steps.append(("rate", make_pipeline(group, rate), ["artist"]))
         steps.append(("count", ArtistCount(), ["artist"]))
     return ColumnTransformer(steps, verbose_feature_names_out=False)
-
-
-def model(clf: BaseEstimator, cols: list[str], treatment: str = "raw",
-          target_style: bool = False, select: bool = False, scale: bool = False) -> Pipeline:
-    steps = [("prep", preprocess(cols, treatment, target_style))]
-    if scale or select:
-        steps.append(("scale", StandardScaler()))
-    if select:
-        sparse = LogisticRegression(solver="liblinear", l1_ratio=1, C=0.05, random_state=42)
-        steps.append(("select", SelectFromModel(sparse, threshold=1e-5)))
-    steps.append(("clf", clf))
-    return Pipeline(steps)
 
 
 def bars(values: pd.Series, title: str, label: str, reference: float, decimals: int = 3) -> None:
@@ -186,7 +156,7 @@ def bars(values: pd.Series, title: str, label: str, reference: float, decimals: 
     ax.invert_yaxis()
     ax.bar_label(bars, fmt=f"%.{decimals}f", padding=4)
     ax.axvline(reference, ls="--", color=ORANGE, label="Training hit share")
-    ax.set(xlim=(0, values.max()*1.2), xlabel="Average precision", title=title)
+    ax.set(xlim=(0, values.max()*1.24), xlabel="Average precision", title=title)
     ax.grid(axis="x")
+    ax.legend(loc="lower right", bbox_to_anchor=(1, -0.45), fontsize=8)
     save(fig, label)
-
