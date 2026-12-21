@@ -68,6 +68,8 @@ The ranking may help when scores are missing. If the scores are known, simply so
 
 ## Find the examples during the presentation
 
-Search the notebook comments for a slide number. For example, search for `Slide 2` in notebook 01 to see why Blame appears four times. Use `Slide 4` in notebook 02 for the artist and title features. Notebook 03 shows the two songs on `Slide 5`, the information experiment on `Slide 6`, the model comparison on `Slide 7`, the forest score for Purpose on `Slide 8` and the listening budget on `Slide 9`.
+Search the notebook comments for a slide number. For example, search for `Slide 2` in notebook 01 to see why Blame appears four times. Use `Slide 4` in notebook 02 for the artist and title features. Notebook 01 also covers correlations on `Slide 5` and the full heatmap on `Slide 6`. The scatter plots show the same 450 training songs sampled with `random_state=42`. The correlations use all 19,910 training songs.
 
-In PowerPoint, start the slide show for slides 1–11. On slide 5, ask for a vote before revealing the answers. Slide 11 closes the talk. The three hidden slides (12–14) cover encoding and importance, classification errors and the sound correlations.
+Notebook 03 shows the two songs on `Slide 7`, the information experiment on `Slide 8`, the model comparison on `Slide 9`, the forest score for Purpose on `Slide 10` and the listening budget on `Slide 11`.
+
+In PowerPoint, start the slide show for slides 1–13. On slide 7, ask for a vote before revealing the answers. Slide 13 closes the talk. The three hidden slides (14–16) cover encoding and importance, classification errors and the sound correlations.
