@@ -45,21 +45,27 @@ After running all three, run `python src/check_results.py` from the project root
 
 ## What we learned
 
-We defined a hit as a Spotify popularity score of at least 60. We kept 24,888 recordings from 32,833 playlist entries. Training used 19,910 songs. The remaining 4,978 formed our internal test set. We reused the source and split from an earlier revision.
+We defined a hit as a Spotify popularity score of at least 60. We kept 24,888 recordings from 32,833 playlist entries. Training used 19,910 songs. The remaining 4,978 formed our internal test set. We stratified the split by hit status after sorting the table by track ID. Training contains 4,292 hits and the test set contains 1,073. This is an internal evaluation on a dataset we have used before.
 
-We held the XGBoost settings fixed and added information in stages. Mean validation average precision (AP) rose from 0.338 with sound alone to 0.409 with genre and 0.463 with dates. Artist information raised it to 0.555. Two title flags brought it to 0.565. When artists did not overlap across folds, AP fell to 0.419.
+With XGBoost fixed, mean validation average precision (AP) rose from 0.354 with sound to 0.415 with genre and 0.458 with dates. Artist information raised it to 0.546. Two title flags brought it to 0.552.
 
-In one validation fold, Satellite ranked ahead of Blame on sound alone. Adding artist information reversed the order. We deliberately picked this example to show a reversal. See notebook 03, section 1, for the numbers behind it.
+In one validation fold, How You Love Me ranked ahead of Outside on sound alone. Adding the artist reversed the order. We picked the pair to illustrate this switch. The five-fold results describe the wider sample.
+
+We compared four classifiers and a constant baseline. After tuning, random forest narrowly led XGBoost in validation (0.5542 versus 0.5525 AP). We chose the forest. When artists did not overlap across folds, its AP fell to 0.416.
 
 | Test result | Value |
 |---|---:|
-| Average precision | 0.559 |
-| ROC AUC | 0.806 |
-| Precision | 44.2% |
-| Recall | 70.7% |
-| F1 | 0.543 |
-| Accuracy | 74.5% |
+| Average precision | 0.566 |
+| ROC AUC | 0.813 |
+| Precision | 45.8% |
+| Recall | 70.8% |
+| F1 | 0.556 |
+| Accuracy | 75.7% |
 
-For yes or no decisions we used an F1 cutoff of 0.234, rounded for display. For a fixed review budget we sorted the scores and took the first 5%. That list included **182 hits in 248 songs**, compared with about 53 expected at random. It captured 17% of all test hits.
+For yes or no decisions we chose a cutoff of about 0.231 using validation F1. For the listening budget we sorted the same test scores and took the first 5%. That list included **194 hits in 248 songs**, compared with about 53 expected at random. It captured 18.1% of all test hits.
 
 The ranking may help when scores are missing. If the scores are known, simply sort them. This playlist snapshot cannot establish why a listener chose a song or predict future releases.
+
+## Find the examples during the presentation
+
+Search for a slide number in the code comments. For example, search for `Slide 3` in notebook 01 for the hit label, `Slide 5` in notebook 02 for the artist example and `Slide 8` in notebook 03 for the listening budget.
